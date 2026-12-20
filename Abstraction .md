@@ -1,4 +1,6 @@
 # 🐍 Python OOP: Abstract Class & Method Example
+# NAME : T.AASHIKA THAMANA
+# ROLL NO : 26002168
 
 ## 🎯 AIM
 
@@ -29,7 +31,44 @@ To create an **abstract class** named `Shape` with an **abstract method** `calcu
 ---
 
 ## 💻 Program
+```
+from abc import ABC, abstractmethod
+import math
+
+# Abstract Class
+class Shape(ABC):
+    @abstractmethod
+    def calculate_area(self):
+        pass
+
+# Subclass Rectangle
+class Rectangle(Shape):
+    def __init__(self, length=10, breadth=5):
+        self.length = length
+        self.breadth = breadth
+
+    def calculate_area(self):
+        return self.length * self.breadth
+
+# Subclass Circle
+class Circle(Shape):
+    def __init__(self, radius=7):
+        self.radius = radius
+
+    def calculate_area(self):
+        return round(math.pi * self.radius * self.radius, 2)
+
+# Create Objects & Call Methods
+rect = Rectangle()
+circle = Circle()
+
+print("Area of Rectangle:", rect.calculate_area())
+print("Area of Circle:", circle.calculate_area())
+```
 
 ## Output
+Area of Rectangle: 50
+Area of Circle: 153.94
 
 ## Result
+Thus, the Python program to create an abstract class named Shape with an abstract method calculate_area and implement it in the Rectangle and Circle subclasses was executed successfully, and the output was verified.
